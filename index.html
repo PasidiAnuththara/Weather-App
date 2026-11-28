@@ -6,46 +6,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Weather App</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
 </head>
 
 <body>
-    <div class="container">
-        <div class="mainCard">
-            <div class="LogoCard">
-                <img class="logo" src="images/logo.png" alt="logo" width="70px">
-                <h3 class="headline">Weather app</h3>
-                <p class="txts">Check weather anywehere in the world</p>
-            </div>
+    <div class="mainCard">
+        <table>
+            <tr>
+                <td>
+                    <div class="LogoCard">
+                        <img class="logo" src="images/logo.png" alt="logo">
+                        <h3 class="headline">Weather app</h3>
+                        <p class="txts">Check weather anywhere</p>
+                    </div>
+                </td>
 
-            <div class="detailsCard">
-                <div class="inputCard">
-                    <input id="txtLocation" class="inputtext" type="text" placeholder="Enter your Location">
-                    <button class="btnSearch" onclick="btnSearch()">Search</button>
-                    <button class="btnMap" onclick="map()" title="current Location">
-                        <img class="mapSymbol" src="images/mapSymbol.png" alt="Map" width="100%">
-                    </button>
-                </div>
+                <td>
+                    <div class="detailsCard">
+                        <div>
+                            <input id="txtLocation" class="inputtext" type="text" placeholder="Enter your Location">
 
-                <div id="lblDateTime" class="DateTime">
-                    Saturday , Nov 28 |12.30 PM
-                </div>
+                            <button class="btnSearch" onclick="btnSearch()">Search</button>
 
-                <div id="lblFullWeather" class="miniDetailsCard">
-                    <p class="placeholder-text">Search a location to view current weather details..</p>
-                </div>
-            </div>
-        </div>
+                            <img class="mapSymbol" onclick="btnMap()" src="images/mapSymbol.png" alt="Map">
+                        </div>
 
-        <div class="forecastSection">
-            <h3 class="day5Title">5-Day forecast</h3>
-            <div id="lbl5days" class="DaysCard">
-            </div>
-        </div>
+                        <div id="map"></div>
+
+                        <div id="lblData" class="DateTime"></div>
+
+                        <div id="lblFullWeather" class="miniDetailsCad"></div>
+                    </div>
+                </td>
+            </tr>
+        </table>
     </div>
 
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="script.js"></script>
+
 </body>
 
 </html>
