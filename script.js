@@ -5,23 +5,22 @@ function loadWeatherinfo(userlocation) {
         .then(data => {
             document.getElementById("lblFullWeather").innerHTML = `
             <table>
-            <tr>
-            <td>
-            <img class="wIcone" src="${data.current.condition.icon}" alt="weather icon" width="90px">
-            </td>
-            <td>
-            <h5 class="Wlocation">${data.location.name}</h5>
-            <h5 class="wType">${data.current.condition.text}</h5>
-            <h2 class="wTemp">${data.current.temp_c} °C</h2>
-                            <h6>${data.location.localtime}</h6>
-                            </td>
-                    </tr>
-                    </table>
-                    `
+                <tr>
+                    <td>
+                        <img class="wIcone" src="${data.current.condition.icon}" alt="weather icon" width="90px">
+                    </td>
+                    <td>
+                        <h5 class="Wlocation">${data.location.name}</h5>
+                        <h5 class="wType">${data.current.condition.text}</h5>
+                        <h2 class="wTemp">${data.current.temp_c} °C</h2>
+                        <h6>${data.location.localtime}</h6>
+                    </td>
+                </tr>
+            </table>
+        `;
             document.getElementById("lblData").innerHTML = `
-                    <h4>${data.location.country}</h4>
-                    
-                    `
+            <h4>${data.location.country}</h4>  
+        `
         })
     document.getElementById("txtLocation").value = ""
 
@@ -43,6 +42,8 @@ navigator.geolocation.getCurrentPosition((location) => {
 
 })
 
+
+//leaflet
 const map = L.map('map').setView([7.2083, 79.8358], 13);
 
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
