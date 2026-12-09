@@ -20,10 +20,40 @@
                     <h3 class="headline">Weather App</h3>
                     <p class="txts">Check weather anywhere across the globe</p>
                 </div>
+
+                <div class="popular-box">
+                    <div class="popular-left">
+                        <span class="popular-title">Popular Searches</span>
+                        <div class="popular-chips">
+                            <button type="button" class="chip" onclick="quickSearch('Colombo')">Colombo</button>
+                            <button type="button" class="chip" onclick="quickSearch('Kandy')">Kandy</button>
+                            <button type="button" class="chip" onclick="quickSearch('Galle')">Galle</button>
+                        </div>
+                    </div>
+                    <div class="radar-badge">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                </div>
             </div>
         </div>
+
+        <div class="glass-card right-card">
+            <div class="search-row">
+                <div class="search-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input id="txtLocation" class="inputtext" type="text" placeholder="Enter your Location">
+                </div>
+
+                <div id="map"></div>
+
+                <div id="lblData" class="DateTime"></div>
+
+                <div id="lblFullWeather" class="miniDetailsCad"></div>
+            </div>
+
+        </div>
     </div>
-    <div class="mainCard">
+    <!-- <div class="mainCard">
         <table>
             <tr>
                 <td>
@@ -53,7 +83,7 @@
                 </td>
             </tr>
         </table>
-    </div>
+    </div> -->
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="script.js"></script>
