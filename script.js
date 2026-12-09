@@ -1,29 +1,38 @@
 document.getElementById("map").style.display = "none";
+
 function loadWeatherinfo(userlocation) {
+    if (!userlocation) return;
+
     fetch("https://api.weatherapi.com/v1/current.json?key=826898a2aef743548dc92142261311&q=" + userlocation)
         .then(res => res.json())
         .then(data => {
             document.getElementById("lblFullWeather").innerHTML = `
-            <table>
-                <tr>
-                    <td>
-                        <img class="wIcone" src="${data.current.condition.icon}" alt="weather icon" width="90px">
-                    </td>
-                    <td>
-                        <h5 class="Wlocation">${data.location.name}</h5>
-                        <h5 class="wType">${data.current.condition.text}</h5>
+                <div class="weather-top-row">
+                    <img class="wIcone" src="https:${data.current.condition.icon}" alt="weather icon">
+                    <div>
                         <h2 class="wTemp">${data.current.temp_c} °C</h2>
-                        <h6>${data.location.localtime}</h6>
-                    </td>
-                </tr>
-            </table>
-        `;
-            document.getElementById("lblData").innerHTML = `
-            <h4>${data.location.country}</h4>  
-        `
-        })
-    document.getElementById("txtLocation").value = ""
+                        <p class="wType">${data.current.condition.text}</p>
+                        <p class="Wlocation">${data.location.name}</p>
+                    </div>
+                </div>
 
+                <div class="stats-grid">
+                    <div class="stat-box">Humidity: <b>${data.current.humidity}%</b></div>
+                    <div class="stat-box">Wind: <b>${data.current.wind_kph} km/h</b></div>
+                    <div class="stat-box">UV: <b>${data.current.uv}</b></div>
+                </div>
+            `;
+
+            document.getElementById("lblData").innerHTML = data.location.country;
+            document.getElementById("lblDateTime").innerHTML = data.location.localtime;
+        });
+
+    document.getElementById("txtLocation").value = "";
+
+}
+
+function quickSearch() {
+    loadWeatherinfo(city);
 }
 
 function btnSearch() {
@@ -34,9 +43,6 @@ function btnSearch() {
 // data.current.condition.icon
 
 navigator.geolocation.getCurrentPosition((location) => {
-    // console.log(location.coords.latitude);
-    // console.log(location.coords.longitude);
-
     loadWeatherinfo(location.coords.latitude + "," + location.coords.longitude)
 
 
