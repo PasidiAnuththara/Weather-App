@@ -31,7 +31,7 @@ function loadWeatherinfo(userlocation) {
 
 }
 
-function quickSearch() {
+function quickSearch(city) {
     loadWeatherinfo(city);
 }
 
