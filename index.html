@@ -35,25 +35,30 @@
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="glass-card right-card">
-            <div class="search-row">
-                <div class="search-input-wrap">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                    <input id="txtLocation" class="inputtext" type="text" placeholder="Enter your Location">
+            <div class="glass-card right-card">
+                <div class="search-row">
+                    <div class="search-input-wrap">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input id="txtLocation" class="inputtext" type="text" placeholder="Enter your Location">
+                    </div>
+
+                    <button class="btnSearch" onclick="btnSearch()">Search</button>
+
+                    <button class="button" onclick="btnMap()" class="mapSymbol" onclick="btnMap()" title="Toggle Map">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </button>
                 </div>
 
-                <button class="btnSearch" onclick="btnSearch()">Search</button>
+                <div class="meta-bar">
+                    <div id="lblData"></div>
+                    <div id="lblDateTime" class="meta-time"></div>
+                </div>
 
-                <button class="button" onclick="btnMap()" class="mapSymbol" onclick="btnMap()" title="Toggle Map">
-                    <i class="fa-solid fa-map-location-dot"></i>
-                </button>
+                <div id="map"></div>
+
+                <div id="lblFullWeather" class="miniDetailCad"></div>
             </div>
-
-            <div id="map"></div>
-
-            <div id="lblFullWeather" class="miniDetailCad"></div>
         </div>
     </div>
     <!-- <div class="mainCard">
