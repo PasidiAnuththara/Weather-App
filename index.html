@@ -44,13 +44,16 @@
                     <input id="txtLocation" class="inputtext" type="text" placeholder="Enter your Location">
                 </div>
 
-                <div id="map"></div>
+                <button class="btnSearch" onclick="btnSearch()">Search</button>
 
-                <div id="lblData" class="DateTime"></div>
-
-                <div id="lblFullWeather" class="miniDetailsCad"></div>
+                <button class="button" onclick="btnMap()" class="mapSymbol" onclick="btnMap()" title="Toggle Map">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </button>
             </div>
 
+            <div id="map"></div>
+
+            <div id="lblFullWeather" class="miniDetailCad"></div>
         </div>
     </div>
     <!-- <div class="mainCard">
