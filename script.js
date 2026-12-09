@@ -42,7 +42,6 @@ navigator.geolocation.getCurrentPosition((location) => {
 
 })
 
-
 //leaflet
 const map = L.map('map').setView([7.2083, 79.8358], 13);
 
